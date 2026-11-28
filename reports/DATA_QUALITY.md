@@ -116,3 +116,81 @@ The analysis was performed using:
 - DuckDB 2.0.1
 
 All profiling operations used batch-based processing.
+
+## 10. Dataset Preparation
+
+DuckDB was used to prepare a chronologically ordered dataset while preserving the original Parquet file.
+
+The preparation process included:
+
+- Column projection from 21 to 9 columns.
+- Global chronological sorting.
+- Zstandard (ZSTD) compression.
+- Configured DuckDB memory limit of 2 GB.
+- Parallel execution using four threads.
+- Bidirectional data integrity verification using `EXCEPT ALL`.
+
+### Sorting Keys
+
+1. `block_timestamp`
+2. `block_number`
+3. `transaction_index`
+4. `hash`
+
+### Preparation Results
+
+| Metric | Result |
+|---|---:|
+| Source records | 1,200,000 |
+| Output records | 1,200,000 |
+| Unique transaction hashes | 1,200,000 |
+| Data differences | 0 |
+| Source size | 229.13 MiB |
+| Prepared size | 71.03 MiB |
+| File size reduction | Approximately 69% |
+| Preparation and integrity-check duration | 4.402 seconds |
+
+No transaction records were removed during preparation. All selected column values were preserved.
+
+## 11. Independent Dataset Validation
+
+The prepared dataset was independently validated using PyArrow.
+
+| Validation criterion | Result |
+|---|---|
+| Schema validation | Passed |
+| Data type preservation | Passed |
+| Row count validation | Passed |
+| Chronological ordering | Passed |
+| Ordering violations | 0 |
+| Timestamp regressions | 0 |
+| Block number regressions | 0 |
+| Null ordering keys | 0 |
+| Validation duration | 3.7725 seconds |
+
+The validation process confirmed that the prepared dataset is chronologically ordered and suitable for historical transaction replay.
+
+## 12. Automated Testing
+
+The dataset validator was tested using synthetic Parquet fixtures.
+
+The following scenarios were tested:
+
+- Valid chronologically sorted dataset.
+- Incorrectly ordered dataset.
+- Missing transaction records.
+- Missing dataset file.
+
+All four automated tests passed successfully.
+
+Total test execution time: 0.082 seconds.
+
+The automated tests do not require access to the original dataset.
+
+## 13. Remaining Limitations
+
+The original `value` column remains encoded as float64. Dataset preparation preserves the stored values but cannot recover numerical precision potentially lost during the creation of the source dataset.
+
+The recipient sentinel string `"None"` is preserved in the prepared Parquet file and will be normalized during JSON serialization.
+
+The reported execution times are specific to the local development environment and should not be interpreted as distributed-system performance benchmarks.
