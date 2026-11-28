@@ -1,0 +1,28 @@
+{
+    "dataset": "ethereum_sorted.parquet",
+    "expected_rows": 1200000,
+    "processed_rows": 1200000,
+    "column_count": 9,
+    "schema_valid": true,
+    "data_types_valid": true,
+    "row_count_valid": true,
+    "ordering": {
+        "sort_keys": [
+            "block_timestamp",
+            "block_number",
+            "transaction_index",
+            "hash"
+        ],
+        "ordering_violations": 0,
+        "timestamp_regressions": 0,
+        "block_number_regressions": 0,
+        "null_ordering_keys": 0,
+        "ordering_valid": true
+    },
+    "timestamp_range": {
+        "first": "2021-05-01T03:09:24",
+        "last": "2021-05-03T09:52:12"
+    },
+    "elapsed_seconds": 3.7725,
+    "validation_passed": true
+}
