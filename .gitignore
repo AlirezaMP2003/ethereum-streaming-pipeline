@@ -29,3 +29,14 @@ data/
 Thumbs.db
 desktop.ini
 '@ | Set-Content -Encoding utf8 .gitignore
+# Local dataset inspection output
+outputs/dataset_inspection.txt
+
+# Local anomaly investigation outputs
+outputs/anomaly_investigation.json
+outputs/recipient_analysis.txt
+
+# Local raw inspection outputs
+outputs/dataset_inspection.txt
+outputs/anomaly_investigation.json
+outputs/recipient_analysis.txt
