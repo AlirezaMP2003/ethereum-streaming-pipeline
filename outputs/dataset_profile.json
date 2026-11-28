@@ -1,0 +1,278 @@
+{
+    "dataset": {
+        "file_name": "ethereum_1.2M.parquet",
+        "file_size_mib": 229.13,
+        "total_rows": 1200000,
+        "total_columns": 21,
+        "row_groups": 48,
+        "parquet_format": "2.6",
+        "created_by": "parquet-cpp-arrow version 26.0.1"
+    },
+    "schema": [
+        {
+            "name": "hash",
+            "type": "string",
+            "nullable": true
+        },
+        {
+            "name": "nonce",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "transaction_index",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "from_address",
+            "type": "string",
+            "nullable": true
+        },
+        {
+            "name": "to_address",
+            "type": "string",
+            "nullable": true
+        },
+        {
+            "name": "value",
+            "type": "double",
+            "nullable": true
+        },
+        {
+            "name": "gas",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "gas_price",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "input",
+            "type": "string",
+            "nullable": true
+        },
+        {
+            "name": "receipt_cumulative_gas_used",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "receipt_gas_used",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "receipt_contract_address",
+            "type": "string",
+            "nullable": true
+        },
+        {
+            "name": "receipt_status",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "block_timestamp",
+            "type": "timestamp[ns]",
+            "nullable": true
+        },
+        {
+            "name": "block_number",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "block_hash",
+            "type": "string",
+            "nullable": true
+        },
+        {
+            "name": "max_fee_per_gas",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "max_priority_fee_per_gas",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "transaction_type",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "receipt_effective_gas_price",
+            "type": "int64",
+            "nullable": true
+        },
+        {
+            "name": "event_time",
+            "type": "timestamp[ns]",
+            "nullable": true
+        }
+    ],
+    "null_analysis": {
+        "hash": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "nonce": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "transaction_index": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "from_address": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "to_address": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "value": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "gas": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "gas_price": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "input": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "receipt_cumulative_gas_used": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "receipt_gas_used": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "receipt_contract_address": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "receipt_status": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "block_timestamp": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "block_number": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "block_hash": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "max_fee_per_gas": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "max_priority_fee_per_gas": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "transaction_type": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "receipt_effective_gas_price": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        },
+        "event_time": {
+            "null_count": 0,
+            "null_percentage": 0.0
+        }
+    },
+    "string_quality": {
+        "empty_counts": {
+            "hash": 0,
+            "from_address": 0,
+            "to_address": 0
+        },
+        "invalid_formats": {
+            "hash": 0,
+            "from_address": 0,
+            "to_address": 698
+        }
+    },
+    "hash_analysis": {
+        "unique_hash_count": 1200000,
+        "duplicate_hash_count": 0
+    },
+    "value_analysis": {
+        "count": 1200000,
+        "min": 0.0,
+        "max": 6.35e+22,
+        "zero_count": 625986,
+        "negative_count": 0,
+        "fractional_count": 0,
+        "non_finite_count": 0,
+        "precision_risk_count": 474533,
+        "unit": "Not yet verified",
+        "source_type": "double",
+        "precision_note": "Values beyond 2^53 are flagged as precision-risk. Original precision cannot be reconstructed from a float64 value."
+    },
+    "integer_statistics": {
+        "block_number": {
+            "count": 1200000,
+            "min": 12345787,
+            "max": 12360519
+        },
+        "transaction_index": {
+            "count": 1200000,
+            "min": 0,
+            "max": 713
+        },
+        "gas": {
+            "count": 1200000,
+            "min": 21000,
+            "max": 15007265
+        },
+        "gas_price": {
+            "count": 1200000,
+            "min": 0,
+            "max": 10373571800000
+        }
+    },
+    "timestamp_analysis": {
+        "ranges": {
+            "block_timestamp": {
+                "min": "2021-05-01T03:09:24",
+                "max": "2021-05-03T09:52:12"
+            },
+            "event_time": {
+                "min": "2021-05-01T03:09:24",
+                "max": "2021-05-03T09:52:12"
+            }
+        },
+        "block_event_mismatch_count": 0
+    },
+    "ordering_analysis": {
+        "block_number_regressions": 6,
+        "timestamp_regressions": 6,
+        "transaction_order_violations": 6
+    },
+    "processing": {
+        "batch_size": 25000,
+        "processed_rows": 1200000,
+        "complete": true
+    }
+}
