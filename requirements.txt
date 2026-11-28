@@ -1,1 +1,1 @@
-﻿# Dependencies will be pinned after environment validation.
+﻿pyarrow==26.0.1
