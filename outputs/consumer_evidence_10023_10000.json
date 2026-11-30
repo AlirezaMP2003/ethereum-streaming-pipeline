@@ -1,0 +1,45 @@
+{
+    "topic": "raw-tx-stream",
+    "partition": 0,
+    "start_offset": 10023,
+    "last_offset": 20022,
+    "messages_consumed": 10000,
+    "schema_valid": true,
+    "chronological_order_valid": true,
+    "sample_messages": [
+        {
+            "hash": "0xef5422b93f2dee7d7e34be7e462bb46c830df3b7fc90ea4ba5f4f292a8a5798c",
+            "block_number": 12345787,
+            "block_timestamp": "2021-05-01T03:09:24",
+            "from_address": "0xe0f0cfde7ee664943906f17f7f14342e76a5cec7",
+            "to_address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+            "value": "0",
+            "gas": 207128,
+            "gas_price": 716000000000,
+            "ingestion_time": "2026-11-30T14:36:54.987809+00:00"
+        },
+        {
+            "hash": "0xb3f5d698a60fedfb7c50a5ad8d87c2016a598093e6d1f1858e70225dcc304a46",
+            "block_number": 12345787,
+            "block_timestamp": "2021-05-01T03:09:24",
+            "from_address": "0xc098b2a3aa256d2140208c3de6543aaef5cd3a94",
+            "to_address": "0x7f6fa589d48d42fd290a976abd9634c32405ec0b",
+            "value": "20811209609999998976",
+            "gas": 63000,
+            "gas_price": 705900000000,
+            "ingestion_time": "2026-11-30T14:36:54.987952+00:00"
+        },
+        {
+            "hash": "0xc56876b4147a8e4825dd4c5ea6f22f208cf27d0a6d9d870423e47e64c8d342df",
+            "block_number": 12345787,
+            "block_timestamp": "2021-05-01T03:09:24",
+            "from_address": "0xb615893936c53440253e61e7288055f246e65886",
+            "to_address": "0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be",
+            "value": "2070740000000000000",
+            "gas": 42000,
+            "gas_price": 674000000000,
+            "ingestion_time": "2026-11-30T14:36:54.990218+00:00"
+        }
+    ],
+    "verified_at_utc": "2026-11-30T14:37:46.661215+00:00"
+}

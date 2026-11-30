@@ -1,0 +1,3 @@
+﻿target_rate,messages_delivered,duration_seconds,actual_rate,deviation_percent,delivery_failures,metrics_file
+100,10000,105.011866,95.2273,-4.7727,0,replay_metrics_100_20261130_143425_589777.json
+500,10000,25.285974,395.4762,-20.9048,0,replay_metrics_500_20261130_143720_180849.json

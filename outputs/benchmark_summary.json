@@ -1,0 +1,20 @@
+[
+    {
+        "target_rate": 100,
+        "messages_delivered": 10000,
+        "duration_seconds": 105.011866,
+        "actual_rate": 95.2273,
+        "deviation_percent": -4.7727,
+        "delivery_failures": 0,
+        "metrics_file": "replay_metrics_100_20261130_143425_589777.json"
+    },
+    {
+        "target_rate": 500,
+        "messages_delivered": 10000,
+        "duration_seconds": 25.285974,
+        "actual_rate": 395.4762,
+        "deviation_percent": -20.9048,
+        "delivery_failures": 0,
+        "metrics_file": "replay_metrics_500_20261130_143720_180849.json"
+    }
+]
