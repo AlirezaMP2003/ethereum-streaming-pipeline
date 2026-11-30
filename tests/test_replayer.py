@@ -8,7 +8,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from producer.relplayer import replay_dataset
+from producer.replayer import replay_dataset
 
 
 class FakeMessage:
