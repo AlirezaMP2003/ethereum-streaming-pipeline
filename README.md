@@ -4,59 +4,69 @@ A reproducible Python-based data engineering pipeline for replaying historical E
 
 ## Phase 1 — Historical Ethereum Transaction Streaming
 
-### Project Overview
+### 1. Project Overview
 
-This project implements an executable historical transaction streaming pipeline using Python, Apache Kafka, and Parquet.
+This project implements an executable historical Ethereum transaction streaming pipeline using Python, Apache Kafka, and Parquet.
 
-The pipeline reads chronologically ordered Ethereum transactions, serializes them into JSON messages, and publishes them to a Kafka topic using a configurable rate controller.
+The pipeline reads transactions from a chronologically ordered Parquet dataset, converts them into JSON messages, and publishes them to a Kafka topic using a configurable rate controller.
 
-The implementation includes dataset profiling, data preparation, schema validation, transaction serialization, delivery tracking, replay metrics, and consumer-side verification.
+The implementation includes:
 
-### System Architecture
+- Dataset profiling and quality assessment
+- Chronological dataset preparation
+- Kafka infrastructure deployment
+- Transaction schema validation
+- JSON serialization
+- Configurable message rate control
+- Historical transaction replay
+- Delivery metrics and performance benchmarking
+- Consumer-side message verification
+
+### 2. System Architecture
 
 ```text
 Ethereum Parquet Dataset
           |
           v
-    Parquet Reader
+     Parquet Reader
           |
           v
-    Data Replayer
+    Historical Replayer
           |
           +------> Rate Controller
           |
           v
- Transaction Serializer
+  Transaction Serializer
           |
           v
-    Kafka Producer
+     Kafka Producer
           |
           v
      Kafka Broker
           |
           v
-    raw-tx-stream
+     raw-tx-stream
           |
           v
-    Kafka Consumer
+     Kafka Consumer
           |
           v
- Consumer Verification
+  Consumer Verification
 ```
 
-Kafka runs in a single-node KRaft configuration.
+Kafka operates in a single-node KRaft configuration.
 
-### Dataset
+### 3. Dataset Overview
 
 The source dataset contains 1,200,000 Ethereum transactions.
 
 | Property | Value |
 |---|---:|
-| Source dataset size | 229.13 MiB |
-| Processed dataset size | 71.03 MiB |
-| Total transactions | 1,200,000 |
+| Total records | 1,200,000 |
 | Unique transaction hashes | 1,200,000 |
 | Duplicate hashes | 0 |
+| Source file size | 229.13 MiB |
+| Processed file size | 71.03 MiB |
 | Missing recipient addresses | 698 |
 | Ordering violations after preparation | 0 |
 
@@ -67,9 +77,9 @@ Historical timestamp range:
 
 The processed dataset is chronologically ordered and independently validated.
 
-The raw and processed Parquet datasets are excluded from the public repository.
+The 698 records with missing recipient addresses were retained and represented as JSON `null`.
 
-### Technology Stack
+### 4. Technology Stack
 
 | Component | Version |
 |---|---|
@@ -81,12 +91,13 @@ The raw and processed Parquet datasets are excluded from the public repository.
 | DuckDB | 2.0.1 |
 | confluent-kafka | 2.16.2 |
 
-### Repository Structure
+### 5. Repository Structure
 
 ```text
 ethereum-streaming-pipeline/
 │
 ├── producer/
+│   ├── __init__.py
 │   ├── schema.py
 │   ├── serializer.py
 │   ├── kafka_producer.py
@@ -95,18 +106,33 @@ ethereum-streaming-pipeline/
 │   └── replayer.py
 │
 ├── scripts/
+│   ├── analyze_recipients.py
 │   ├── inspect_dataset.py
+│   ├── investigate_anomalies.py
 │   ├── prepare_dataset.py
 │   ├── validate_dataset.py
-│   └── verify_kafka_messages.py
+│   ├── verify_kafka_messages.py
+│   ├── summarize_benchmarks.py
+│   ├── kafka_producer_smoke.py
+│   ├── kafka_consumer_smoke.py
+│   ├── send_one_real_transaction.py
+│   └── test_real_record_serialization.py
 │
 ├── tests/
+│   ├── test_metrics.py
+│   ├── test_rate_controller.py
+│   ├── test_replayer.py
+│   ├── test_schema.py
+│   ├── test_serializer.py
+│   └── test_validate_dataset.py
 │
 ├── data/
 │   ├── raw/
 │   └── processed/
 │
 ├── outputs/
+│   ├── dataset_profile.json
+│   ├── dataset_validation.json
 │   ├── benchmark_summary.json
 │   ├── benchmark_summary.csv
 │   ├── replay_metrics_*.json
@@ -118,10 +144,11 @@ ethereum-streaming-pipeline/
 │
 ├── compose.yaml
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-### Installation
+### 6. Installation
 
 Clone the repository:
 
@@ -131,7 +158,7 @@ git clone https://github.com/AlirezaMP2003/ethereum-streaming-pipeline.git
 cd ethereum-streaming-pipeline
 ```
 
-Create and activate a virtual environment:
+Create a virtual environment:
 
 ```powershell
 python -m venv .venv
@@ -142,15 +169,39 @@ python -m venv .venv
 Install dependencies:
 
 ```powershell
-python -m pip install --upgrade pip
-
 python -m pip install -r requirements.txt
 ```
 
-Place the authorized Parquet dataset in the expected data directory:
+Place the authorized source dataset at:
 
 ```text
 data/raw/ethereum_1.2M.parquet
+```
+
+### 7. Dataset Preparation
+
+Inspect the source dataset:
+
+```powershell
+python .\scripts\inspect_dataset.py
+```
+
+Investigate identified anomalies:
+
+```powershell
+python .\scripts\investigate_anomalies.py
+```
+
+Prepare the chronologically sorted dataset:
+
+```powershell
+python .\scripts\prepare_dataset.py
+```
+
+Validate the processed dataset:
+
+```powershell
+python .\scripts\validate_dataset.py
 ```
 
 The processed dataset is expected at:
@@ -159,7 +210,7 @@ The processed dataset is expected at:
 data/processed/ethereum_sorted.parquet
 ```
 
-### Start Kafka
+### 8. Start Kafka Infrastructure
 
 Start the Kafka broker:
 
@@ -167,13 +218,13 @@ Start the Kafka broker:
 docker compose up -d broker
 ```
 
-Check its status:
+Check the broker status:
 
 ```powershell
 docker compose ps
 ```
 
-Create the Kafka topic:
+Create the topic:
 
 ```powershell
 docker exec ethereum-kafka `
@@ -186,7 +237,7 @@ docker exec ethereum-kafka `
   --replication-factor 1
 ```
 
-### Run Automated Tests
+### 9. Run Automated Tests
 
 Execute the complete test suite:
 
@@ -194,9 +245,13 @@ Execute the complete test suite:
 python -m unittest discover -s tests -v
 ```
 
-Phase 1 test result: 38 tests passed.
+Final Phase 1 test results:
 
-### Run Data Replayer
+- Total tests: 38
+- Passed: 38
+- Failed: 0
+
+### 10. Run Historical Data Replayer
 
 Replay 10,000 transactions at a target rate of 100 messages per second:
 
@@ -214,11 +269,11 @@ python -m producer.replayer `
   --limit 10000
 ```
 
-The replayer records delivery statistics, execution duration, throughput, payload size, and delivery failures.
+The replayer generates execution metrics, including delivery statistics, throughput, duration, payload size, and rate deviation.
 
-### Verify Kafka Messages
+### 11. Consumer Verification
 
-Capture the current topic offset before starting a replay:
+Capture the starting Kafka offset before each replay:
 
 ```powershell
 $raw = docker exec ethereum-kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic raw-tx-stream --time -1
@@ -226,7 +281,7 @@ $raw = docker exec ethereum-kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstra
 $startOffset = [int](($raw -split ":")[-1])
 ```
 
-After the replay, verify the expected messages:
+After the replay completes:
 
 ```powershell
 python -m scripts.verify_kafka_messages `
@@ -235,70 +290,91 @@ python -m scripts.verify_kafka_messages `
   --timeout 180
 ```
 
-The verification process checks JSON validity, required fields, value representation, sequential Kafka offsets, and chronological event timestamp ordering.
+The verification process checks:
 
-### Benchmark Results
+- JSON message validity
+- Required field presence
+- Transaction value string representation
+- Sequential Kafka offsets
+- Chronological event timestamp ordering
 
-| Target Rate (msg/s) | Delivered | Duration (s) | Actual Rate (msg/s) | Deviation (%) |
-|---:|---:|---:|---:|---:|
-| 100 | 10,000 | 105.011866 | 95.2273 | -4.7727 |
-| 500 | 10,000 | 25.285974 | 395.4762 | -20.9048 |
+### 12. Benchmark Results
 
-Both experiments completed with zero delivery failures.
+Two benchmark experiments were conducted using 10,000 transactions per experiment.
 
-The measured throughput was below the requested target rates. These results represent the performance of the local experimental environment.
+| Metric | Target 100 msg/s | Target 500 msg/s |
+|---|---:|---:|
+| Messages delivered | 10,000 | 10,000 |
+| Duration (s) | 105.011866 | 25.285974 |
+| Actual throughput (msg/s) | 95.2273 | 395.4762 |
+| Rate deviation (%) | -4.7727 | -20.9048 |
+| Delivery failures | 0 | 0 |
+| Delivery success (%) | 100 | 100 |
 
-### Data Contract
+Both experiments completed successfully without recorded delivery failures.
+
+Actual throughput was lower than the requested target rates.
+
+### 13. Data Contract
 
 Each serialized transaction message contains:
 
-- `hash`
-- `block_number`
-- `block_timestamp`
-- `from_address`
-- `to_address`
-- `value`
-- `gas`
-- `gas_price`
-- `ingestion_time`
+| Field | Description | JSON Representation |
+|---|---|---|
+| hash | Transaction hash | String |
+| block_number | Ethereum block number | Integer |
+| block_timestamp | Historical event timestamp | ISO 8601 string |
+| from_address | Sender address | String |
+| to_address | Recipient address | String or null |
+| value | Transaction value in Wei | Decimal string |
+| gas | Gas limit | Integer |
+| gas_price | Gas price | Integer |
+| ingestion_time | UTC ingestion timestamp | ISO 8601 string |
 
 The original historical block timestamp is preserved.
 
-The ingestion timestamp is generated in UTC during replay.
+The ingestion timestamp is generated during replay and normalized to UTC.
 
-The transaction value is serialized as a decimal string to avoid additional floating-point conversion during JSON serialization.
+The transaction value is converted to a decimal string to prevent additional floating-point conversion during JSON serialization.
 
-**Precision limitation:** The original dataset stores transaction values as `float64`. Consequently, precision already lost in the source dataset cannot be recovered by the serializer.
+**Numerical precision limitation:** The source dataset stores transaction values as `float64`. Therefore, the serializer cannot reconstruct precision information that may already have been lost in the source data.
 
-### Output Artifacts
+### 14. Output Artifacts
 
-Generated results are stored in the `outputs/` directory:
+The `outputs/` directory contains:
 
 - Dataset profiling reports
 - Dataset validation reports
 - Replay metrics in JSON format
 - Consumer verification evidence
-- Benchmark summary in JSON and CSV formats
+- Benchmark summaries in JSON and CSV formats
 
-### Limitations
+The `reports/` directory contains:
+
+- `DATA_QUALITY.md`
+- `PHASE1_REPORT.md`
+
+### 15. Limitations
 
 - The experiment uses one Kafka broker and one partition.
-- The deployment is intended for an educational streaming experiment, not a production distributed environment.
-- The source dataset stores transaction values as `float64`, limiting recoverable numerical precision.
-- Actual throughput depends on local hardware, Docker resource allocation, and operating system scheduling.
-- The benchmark results should not be interpreted as the maximum capacity of Apache Kafka.
+- The deployment is intended for educational and experimental purposes, not production-scale distributed streaming.
+- The original dataset uses `float64` for transaction values, limiting recoverable numerical precision.
+- Actual throughput depends on hardware resources, Docker configuration, producer overhead, and operating system scheduling.
+- The benchmark results do not represent the maximum theoretical capacity of Apache Kafka.
 
-### Project Status
+### 16. Project Status
 
 **Phase 1 — Completed**
 
-Completed milestones:
-
-- Milestone 01: Environment and repository setup
-- Milestone 02: Dataset profiling and preparation
-- Milestone 03: Kafka infrastructure and transaction producer
-- Milestone 04: Configurable historical data replayer, metrics, and benchmarking
+| Milestone | Description | Status |
+|---|---|---|
+| Milestone 01 | Environment and Repository Setup | Completed |
+| Milestone 02 | Dataset Profiling and Preparation | Completed |
+| Milestone 03 | Kafka Infrastructure and Transaction Producer | Completed |
+| Milestone 04 | Historical Data Replayer and Benchmarking | Completed |
 
 Final Git tag: `milestone-04`
 
-Repository: https://github.com/AlirezaMP2003/ethereum-streaming-pipeline
+GitHub Repository:
+
+https://github.com/AlirezaMP2003/ethereum-streaming-pipeline

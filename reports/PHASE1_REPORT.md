@@ -182,6 +182,29 @@ The Kafka Consumer verification procedure was executed separately for each bench
 
 ## 6. Benchmark Results
 
+Two benchmark experiments were conducted using the Ethereum historical transaction dataset.
+
+Each experiment successfully delivered 10,000 transactions to the Kafka topic `raw-tx-stream`.
+
+| Target Rate (msg/s) | Delivered Messages | Duration (s) | Actual Rate (msg/s) | Deviation (%) | Delivery Failures |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 10,000 | 105.011866 | 95.2273 | -4.7727 | 0 |
+| 500 | 10,000 | 25.285974 | 395.4762 | -20.9048 | 0 |
+
+### Benchmark Analysis
+
+At the target rate of 100 messages per second, the pipeline achieved an actual throughput of approximately 95.23 messages per second, corresponding to a deviation of -4.77%.
+
+At the target rate of 500 messages per second, the measured throughput was approximately 395.48 messages per second, corresponding to a deviation of -20.90%.
+
+Both experiments successfully delivered all 10,000 requested messages without delivery failures.
+
+The difference between target and actual throughput can be attributed to processing overhead, message serialization, producer delivery handling, and the limitations of the local execution environment.
+
+The results demonstrate that the pipeline supports configurable replay rates and successfully handles both benchmark workloads.
+
+The detailed benchmark metrics and consumer verification evidence are stored in the `outputs/` directory.
+
 ### 6.1 Measured Performance
 
 | Metric | Experiment 1 | Experiment 2 |
@@ -305,9 +328,13 @@ Docker Desktop environment:
 - 12 CPUs
 - 7.618 GiB available memory
 
-## 10. Experimental Limitations
+## 10. Limitations
 
-The following limitations should be considered when interpreting the results.
+The experiment uses a single Kafka broker and one partition. Therefore, the benchmark results do not represent a distributed production Kafka deployment.
+
+The source dataset stores transaction values using the float64 data type. Although the pipeline serializes transaction values as decimal strings to avoid additional floating-point conversions during JSON serialization, precision information already lost in the source dataset cannot be reconstructed. Therefore, exact recovery of the original Wei values cannot be guaranteed.
+
+The benchmark results depend on local hardware resources, Docker resource allocation, and system load. Consequently, actual throughput may vary across different execution environments.
 
 ### 10.1 Single-Broker Configuration
 
