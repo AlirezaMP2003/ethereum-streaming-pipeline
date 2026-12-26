@@ -1,0 +1,29 @@
+============================================================
+SPARK KAFKA CONNECTION TEST
+============================================================
+Spark version: 3.5.10
+Kafka broker: broker:19092
+Input topic: phase2-replay-smoke
+Output topic: phase2-spark-smoke-results
+26/12/26 08:09:20 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+
+Source records: 20
+Streaming DataFrame: True
+26/12/26 08:09:28 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/26 08:09:28 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/26 08:09:30 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+
+{
+    "spark_version": "3.5.10",
+    "input_topic": "phase2-replay-smoke",
+    "output_topic": "phase2-spark-smoke-results",
+    "expected_count": 20,
+    "source_records": 20,
+    "streaming_records_processed": 20,
+    "output_records": 20,
+    "missing_records": 0,
+    "extra_records": 0,
+    "data_integrity_valid": true
+}
+
+SPARK KAFKA ROUNDTRIP TEST PASSED
