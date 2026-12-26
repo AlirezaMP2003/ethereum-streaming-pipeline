@@ -57,6 +57,67 @@ services:
 
     restart: unless-stopped
 
+
+  replayer:
+    build:
+      context: .
+      dockerfile: docker/producer.Dockerfile
+
+    image: ethereum-data-replayer:phase2
+
+    profiles:
+      - replay
+
+    init: true
+
+    depends_on:
+      broker:
+        condition: service_healthy
+
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+      - ./outputs/phase2/replayer:/app/outputs
+
+    restart: "no"
+
+  spark:
+    image: apache/spark:3.5.10-scala2.12-java17-python3-ubuntu
+
+    profiles:
+      - analytics
+
+    init: true
+
+    depends_on:
+      broker:
+        condition: service_healthy
+
+    entrypoint:
+      - /opt/spark/bin/spark-submit
+
+    command:
+      - --master
+      - local[4]
+      - --driver-memory
+      - 2g
+      - --conf
+      - spark.sql.session.timeZone=UTC
+      - --conf
+      - spark.sql.shuffle.partitions=8
+      - /opt/spark/jobs/environment_check.py
+
+    ports:
+      - "127.0.0.1:4040:4040"
+
+    volumes:
+      - ./spark_jobs:/opt/spark/jobs:ro
+      - ./outputs/phase2/spark-ivy:/tmp/spark-ivy
+
+    mem_limit: 4g
+    cpus: 4.0
+
+    restart: "no"
+
 volumes:
   kafka-data:
     name: ethereum-kafka-data-v2

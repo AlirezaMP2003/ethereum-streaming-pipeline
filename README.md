@@ -378,3 +378,69 @@ Final Git tag: `milestone-04`
 GitHub Repository:
 
 https://github.com/AlirezaMP2003/ethereum-streaming-pipeline
+
+
+
+## Phase 2 — Streaming Analytics
+
+Phase 2 extends the historical Ethereum transaction
+pipeline with Apache Spark Structured Streaming and
+local blockchain-based integrity verification.
+
+### Infrastructure
+
+The infrastructure includes:
+
+- Apache Kafka 4.4.0
+- Apache Spark 3.5.10
+- Containerized Python Data Replayer
+- Spark Kafka Connector 3.5.10
+- Persistent Kafka storage and dependency caching
+
+### Start Kafka
+
+```powershell
+docker compose up -d broker
+```
+
+### Build the Data Replayer
+
+```powershell
+docker compose build replayer
+```
+
+### Run the Containerized Tests
+
+```powershell
+docker compose run --rm --no-deps --entrypoint python replayer -m unittest discover -s tests -v
+```
+
+### Validate the Spark Environment
+
+```powershell
+docker compose run --rm --no-deps spark
+```
+
+### Spark Integration
+
+Spark connects to Kafka using the internal Docker
+network endpoint `broker:19092`.
+
+The `analysis-results` topic is reserved for finalized
+streaming analytics.
+
+Detailed infrastructure configuration and validation
+results are documented in
+[PHASE2_INFRASTRUCTURE.md](reports/PHASE2_INFRASTRUCTURE.md).
+
+### Development Status
+
+- [x] Containerized Data Replayer
+- [x] Apache Spark runtime
+- [x] Spark Kafka source and sink integration
+- [ ] Event-time processing and watermarking
+- [ ] Streaming analytical queries
+- [ ] Persistent Checkpointing
+- [ ] Local blockchain integration
+- [ ] Performance evaluation
+
