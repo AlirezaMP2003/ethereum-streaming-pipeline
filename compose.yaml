@@ -57,6 +57,29 @@ services:
 
     restart: unless-stopped
 
+
+  replayer:
+    build:
+      context: .
+      dockerfile: docker/producer.Dockerfile
+
+    image: ethereum-data-replayer:phase2
+
+    profiles:
+      - replay
+
+    init: true
+
+    depends_on:
+      broker:
+        condition: service_healthy
+
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+      - ./outputs/phase2/replayer:/app/outputs
+
+    restart: "no"  
+
 volumes:
   kafka-data:
     name: ethereum-kafka-data-v2

@@ -1,0 +1,32 @@
+# Git metadata
+.git
+.github
+
+# Local Python environment
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+
+# Dataset files
+data/
+**/*.parquet
+
+# Experiment artifacts
+outputs/
+reports/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Local environment and credentials
+.env
+.env.*
+**/*.pem
+**/*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
