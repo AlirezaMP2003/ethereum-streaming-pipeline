@@ -111,6 +111,7 @@ services:
 
     volumes:
       - ./spark_jobs:/opt/spark/jobs:ro
+      - ./outputs/phase2/spark-ivy:/tmp/spark-ivy
 
     mem_limit: 4g
     cpus: 4.0

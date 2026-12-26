@@ -43,3 +43,6 @@ outputs/recipient_analysis.txt
 
 # Generated Phase 2 replay artifacts
 outputs/phase2/replayer/
+
+# Spark dependency cache
+outputs/phase2/spark-ivy/
