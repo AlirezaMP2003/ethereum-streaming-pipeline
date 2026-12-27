@@ -1,0 +1,13 @@
+{
+    "experiment_run_id": "checkpoint-20261226-140047",
+    "query_id": "477caffd-2629-442d-89b0-e7b6210ead09",
+    "spark_run_id": "ae505bc7-4732-49c5-984f-a2b4a8eeb973",
+    "checkpoint": "/opt/spark/checkpoints/checkpoint-20261226-140047/window_summary_10s",
+    "input_topic": "raw-tx-stream",
+    "output_topic": "phase2-checkpoint-results",
+    "window_seconds": 10,
+    "watermark_seconds": 120,
+    "input_records": 0,
+    "progress_events": 1,
+    "rows_dropped_by_watermark": 0
+}

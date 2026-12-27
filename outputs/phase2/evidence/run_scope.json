@@ -1,0 +1,7 @@
+﻿{
+    "partition":  0,
+    "expected_records":  10000,
+    "end_offset_exclusive":  30083,
+    "start_offset":  20083,
+    "topic":  "raw-tx-stream"
+}
