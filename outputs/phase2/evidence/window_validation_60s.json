@@ -1,0 +1,110 @@
+{
+    "topic": "raw-tx-stream",
+    "start_offset": 20083,
+    "end_offset_exclusive": 30083,
+    "window_seconds": 60,
+    "watermark_seconds": 120,
+    "max_event_time": "2021-05-01T03:19:53Z",
+    "expected_watermark": "2021-05-01T03:17:53Z",
+    "reference_input_records": 10000,
+    "streaming_input_records": 10000,
+    "total_reference_windows": 11,
+    "expected_finalized_windows": 8,
+    "actual_finalized_windows": 8,
+    "pending_windows": 3,
+    "finalized_transactions": 7567,
+    "pending_transactions": 2433,
+    "rows_dropped_by_watermark": 0,
+    "reference_match": true,
+    "validation_passed": true,
+    "windows": [
+        {
+            "window_start": "2021-05-01T03:09:00Z",
+            "window_end": "2021-05-01T03:10:00Z",
+            "window_seconds": 60,
+            "tx_count": 911,
+            "total_value": "472120222963238389091",
+            "avg_value": "518243933000261678.4753",
+            "avg_gas_price": "142327961727.7607",
+            "min_gas_price": 0,
+            "max_gas_price": 778700000000
+        },
+        {
+            "window_start": "2021-05-01T03:10:00Z",
+            "window_end": "2021-05-01T03:11:00Z",
+            "window_seconds": 60,
+            "tx_count": 576,
+            "total_value": "548572149923927346109",
+            "avg_value": "952382204729040531.4392",
+            "avg_gas_price": "110291636617.2483",
+            "min_gas_price": 0,
+            "max_gas_price": 1849664990919
+        },
+        {
+            "window_start": "2021-05-01T03:11:00Z",
+            "window_end": "2021-05-01T03:12:00Z",
+            "window_seconds": 60,
+            "tx_count": 1555,
+            "total_value": "7168902219006169687884",
+            "avg_value": "4610226507399466037.2244",
+            "avg_gas_price": "67795687331.8836",
+            "min_gas_price": 0,
+            "max_gas_price": 778700000000
+        },
+        {
+            "window_start": "2021-05-01T03:12:00Z",
+            "window_end": "2021-05-01T03:13:00Z",
+            "window_seconds": 60,
+            "tx_count": 1150,
+            "total_value": "465939767326660305361",
+            "avg_value": "405165015066661135.0965",
+            "avg_gas_price": "95852528614.9304",
+            "min_gas_price": 0,
+            "max_gas_price": 778700000000
+        },
+        {
+            "window_start": "2021-05-01T03:13:00Z",
+            "window_end": "2021-05-01T03:14:00Z",
+            "window_seconds": 60,
+            "tx_count": 1177,
+            "total_value": "480695846689533971798",
+            "avg_value": "408407686227301590.3127",
+            "avg_gas_price": "104614982970.7094",
+            "min_gas_price": 0,
+            "max_gas_price": 1189869354805
+        },
+        {
+            "window_start": "2021-05-01T03:14:00Z",
+            "window_end": "2021-05-01T03:15:00Z",
+            "window_seconds": 60,
+            "tx_count": 592,
+            "total_value": "371821104948758984867",
+            "avg_value": "628076190791822609.5726",
+            "avg_gas_price": "96884983901.0811",
+            "min_gas_price": 1000000000,
+            "max_gas_price": 1348000000000
+        },
+        {
+            "window_start": "2021-05-01T03:15:00Z",
+            "window_end": "2021-05-01T03:16:00Z",
+            "window_seconds": 60,
+            "tx_count": 723,
+            "total_value": "489830431415294654377",
+            "avg_value": "677497138886991223.2047",
+            "avg_gas_price": "110944059075.0913",
+            "min_gas_price": 1000000000,
+            "max_gas_price": 1348000000000
+        },
+        {
+            "window_start": "2021-05-01T03:16:00Z",
+            "window_end": "2021-05-01T03:17:00Z",
+            "window_seconds": 60,
+            "tx_count": 883,
+            "total_value": "756402900067344733135",
+            "avg_value": "856628425897332653.6070",
+            "avg_gas_price": "93772186846.9841",
+            "min_gas_price": 0,
+            "max_gas_price": 847600000000
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+﻿{
+    "first_input_records":  10000,
+    "restart_input_records":  0,
+    "first_output_records":  35,
+    "restart_output_records":  0,
+    "same_query_id":  true,
+    "different_spark_run_id":  true,
+    "validation_passed":  true
+}

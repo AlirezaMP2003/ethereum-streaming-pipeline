@@ -46,3 +46,9 @@ outputs/phase2/replayer/
 
 # Spark dependency cache
 outputs/phase2/spark-ivy/
+
+# Generated streaming experiment artifacts
+outputs/phase2/streaming/
+
+# Spark streaming checkpoints
+outputs/phase2/checkpoints/

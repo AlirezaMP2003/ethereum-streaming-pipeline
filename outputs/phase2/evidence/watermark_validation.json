@@ -1,0 +1,69 @@
+﻿{
+    "run_id":  "watermark-20261226-173648",
+    "input_topic":  "watermark-20261226-173648-input",
+    "output_topic":  "watermark-20261226-173648-results",
+    "window_seconds":  10,
+    "watermark_seconds":  120,
+    "total_input_records":  6,
+    "finalized_windows":  3,
+    "rows_dropped_by_watermark":  1,
+    "checks":  {
+                   "first_input_count_valid":  true,
+                   "second_input_count_valid":  true,
+                   "first_output_count_valid":  true,
+                   "final_output_count_valid":  true,
+                   "same_query_id":  true,
+                   "first_stage_dropped_zero":  true,
+                   "second_stage_dropped_one":  true,
+                   "closed_window_unchanged":  true,
+                   "allowed_late_event_included":  true,
+                   "third_window_valid":  true,
+                   "unique_result_ids":  true,
+                   "run_ids_valid":  true
+               },
+    "windows":  [
+                    {
+                        "window_start":  "2021-05-01T00:00:00Z",
+                        "window_end":  "2021-05-01T00:00:10Z",
+                        "window_seconds":  10,
+                        "tx_count":  1,
+                        "total_value":  "10",
+                        "avg_value":  "10.0000",
+                        "avg_gas_price":  "1000000000.0000",
+                        "min_gas_price":  1000000000,
+                        "max_gas_price":  1000000000,
+                        "run_id":  "watermark-20261226-173648",
+                        "analysis_type":  "window_summary",
+                        "result_id":  "bc12f6f83618514e11e249a28e44b9dfcfba38d6900c47048f04909826250375"
+                    },
+                    {
+                        "window_start":  "2021-05-01T00:03:00Z",
+                        "window_end":  "2021-05-01T00:03:10Z",
+                        "window_seconds":  10,
+                        "tx_count":  1,
+                        "total_value":  "20",
+                        "avg_value":  "20.0000",
+                        "avg_gas_price":  "1000000000.0000",
+                        "min_gas_price":  1000000000,
+                        "max_gas_price":  1000000000,
+                        "run_id":  "watermark-20261226-173648",
+                        "analysis_type":  "window_summary",
+                        "result_id":  "9cd34f7f64cae94311553e67b67b5e7953879c8d86bb046a764677fa3f5c69f7"
+                    },
+                    {
+                        "window_start":  "2021-05-01T00:02:00Z",
+                        "window_end":  "2021-05-01T00:02:10Z",
+                        "window_seconds":  10,
+                        "tx_count":  2,
+                        "total_value":  "70",
+                        "avg_value":  "35.0000",
+                        "avg_gas_price":  "1000000000.0000",
+                        "min_gas_price":  1000000000,
+                        "max_gas_price":  1000000000,
+                        "run_id":  "watermark-20261226-173648",
+                        "analysis_type":  "window_summary",
+                        "result_id":  "49f148c9f970e214f38e9dd43db6b6b1ed833568da85fbc09728cdd2320a1961"
+                    }
+                ],
+    "validation_passed":  true
+}

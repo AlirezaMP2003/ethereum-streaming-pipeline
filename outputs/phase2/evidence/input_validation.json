@@ -1,0 +1,15 @@
+{
+    "topic": "raw-tx-stream",
+    "start_offset": 20083,
+    "expected_records": 10000,
+    "input_records": 10000,
+    "valid_records": 10000,
+    "invalid_records": 0,
+    "micro_batches": 5,
+    "first_event_time": "2021-05-01T03:09:24",
+    "last_event_time": "2021-05-01T03:19:53",
+    "offsets_contiguous": true,
+    "end_offset_exclusive": 30083,
+    "invalid_reasons": {},
+    "validation_passed": true
+}

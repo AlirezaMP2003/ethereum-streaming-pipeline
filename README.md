@@ -444,3 +444,25 @@ results are documented in
 - [ ] Local blockchain integration
 - [ ] Performance evaluation
 
+### Structured Streaming Processing
+
+The streaming processing layer supports:
+
+- Explicit transaction schema and data validation
+- Event-time tumbling windows of 10, 30, and 60 seconds
+- Configurable watermark delay
+- Decimal-based financial aggregations
+- Persistent Spark checkpoints
+- Kafka analytics output
+- Deterministic result identifiers
+
+Validated experiments include:
+
+- Processing 10,000 historical transactions
+- Independent aggregation verification
+- Checkpoint recovery
+- Late-arriving event handling
+- Kafka output verification
+
+Detailed results are available in
+[PHASE2_STREAMING.md](reports/PHASE2_STREAMING.md).
