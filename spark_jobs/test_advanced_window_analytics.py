@@ -13,6 +13,8 @@ from advanced_window_analytics import (
     build_advanced_kafka_output,
 )
 
+from window_aggregations import build_window_aggregates
+
 
 A = "0x" + "a" * 40
 B = "0x" + "b" * 40
@@ -351,6 +353,93 @@ class AdvancedWindowAnalyticsTests(unittest.TestCase):
 
             enrich_finalized_windows(
                 incomplete
+            )
+
+    def test_window_aggregation_observations(self):
+
+        transactions = (
+            self.finalized
+            .select(
+                F.col("window_start")
+                .alias("event_time"),
+
+                F.explode("transactions")
+                .alias("transaction"),
+            )
+            .select(
+                "event_time",
+                "transaction.*",
+            )
+            .withColumn(
+                "is_valid",
+                F.lit(True),
+            )
+        )
+
+        invalid = (
+            transactions
+            .limit(1)
+            .withColumn(
+                "is_valid",
+                F.lit(False),
+            )
+        )
+
+        transactions = transactions.unionByName(
+            invalid
+        )
+
+        standard = build_window_aggregates(
+            transactions,
+            window_seconds=10,
+        )
+
+        detailed = build_window_aggregates(
+            transactions,
+            window_seconds=10,
+            include_transactions=True,
+        )
+
+        self.assertNotIn(
+            "transactions",
+            standard.columns,
+        )
+
+        standard_rows = {
+            row.window_start: row.asDict()
+
+            for row in standard.collect()
+        }
+
+        detailed_rows = detailed.collect()
+
+        self.assertEqual(
+            len(detailed_rows),
+            2,
+        )
+
+        self.assertEqual(
+            sum(
+                row.tx_count
+                for row in detailed_rows
+            ),
+            14,
+        )
+
+        for row in detailed_rows:
+
+            self.assertEqual(
+                len(row.transactions),
+                row.tx_count,
+            )
+
+            actual = row.asDict()
+
+            actual.pop("transactions")
+
+            self.assertEqual(
+                actual,
+                standard_rows[row.window_start],
             )
 
 
