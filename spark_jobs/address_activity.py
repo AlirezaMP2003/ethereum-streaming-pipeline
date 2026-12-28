@@ -22,6 +22,70 @@ ACTIVITY_ARRAY_TYPE = (
     ">>"
 )
 
+def count_address_activity(transactions):
+    """
+    Count sender and recipient transactions
+    within each finalized window.
+    """
+
+    if transactions.isStreaming:
+        raise ValueError(
+            "Address counting requires a bounded DataFrame."
+        )
+
+    missing_columns = (
+        REQUIRED_COLUMNS - set(transactions.columns)
+    )
+
+    if missing_columns:
+        raise ValueError(
+            f"Missing columns: {sorted(missing_columns)}"
+        )
+
+    participants = (
+        transactions
+        .select(
+            *WINDOW_KEYS,
+            F.explode(
+                F.array(
+                    F.struct(
+                        F.lit("sender").alias("role"),
+                        F.lower(
+                            F.col("from_address")
+                        ).alias("address"),
+                    ),
+                    F.struct(
+                        F.lit("recipient").alias("role"),
+                        F.lower(
+                            F.col("to_address")
+                        ).alias("address"),
+                    ),
+                )
+            ).alias("participant"),
+        )
+        .select(
+            *WINDOW_KEYS,
+            F.col("participant.role").alias("role"),
+            F.col("participant.address").alias("address"),
+        )
+        .filter(
+            F.col("address").isNotNull()
+            & (F.length(F.col("address")) > 0)
+        )
+    )
+
+    return (
+        participants
+        .groupBy(
+            *WINDOW_KEYS,
+            "role",
+            "address",
+        )
+        .agg(
+            F.count(F.lit(1)).alias("tx_count")
+        )
+    )
+
 
 def compute_address_activity(transactions, top_n=5):
     """
@@ -61,51 +125,7 @@ def compute_address_activity(transactions, top_n=5):
     # Each transaction contributes one sender
     # and optionally one recipient.
 
-    participants = (
-        transactions
-        .select(
-            *WINDOW_KEYS,
-            F.explode(
-                F.array(
-                    F.struct(
-                        F.lit("sender").alias("role"),
-                        F.lower(
-                            F.col("from_address")
-                        ).alias("address"),
-                    ),
-                    F.struct(
-                        F.lit("recipient").alias("role"),
-                        F.lower(
-                            F.col("to_address")
-                        ).alias("address"),
-                    ),
-                )
-            ).alias("participant"),
-        )
-        .select(
-            *WINDOW_KEYS,
-            F.col("participant.role").alias("role"),
-            F.col("participant.address").alias("address"),
-        )
-        .filter(
-            F.col("address").isNotNull()
-            & (F.length(F.col("address")) > 0)
-        )
-    )
-
-    # Count transactions for each address and role.
-
-    address_counts = (
-        participants
-        .groupBy(
-            *WINDOW_KEYS,
-            "role",
-            "address",
-        )
-        .agg(
-            F.count(F.lit(1)).alias("tx_count")
-        )
-    )
+    address_counts = count_address_activity(transactions)
 
     # Rank addresses within each window and role.
 
