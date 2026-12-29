@@ -1,0 +1,89 @@
+﻿{
+    "experiment_id":  "advanced-main-20261228-153908-89982f",
+    "input_topic":  "raw-tx-stream",
+    "output_topic":  "analysis-results",
+    "source_transactions":  50000,
+    "target_replay_rate":  500,
+    "input_start_offset":  30083,
+    "input_end_offset_exclusive":  80083,
+    "watermark_seconds":  120,
+    "max_offsets_per_trigger":  5000,
+    "total_output_records":  350,
+    "minimum_output_requirement":  100,
+    "minimum_output_requirement_met":  true,
+    "window_results":  [
+                           {
+                               "window_seconds":  10,
+                               "run_id":  "advanced-main-20261228-153908-89982f-10s",
+                               "input_records":  50000,
+                               "output_records":  192,
+                               "unique_result_ids":  192,
+                               "total_reference_windows":  200,
+                               "pending_windows":  8,
+                               "finalized_transactions":  48129,
+                               "pending_transactions":  1871,
+                               "duration_seconds":  57.011582,
+                               "anomaly_counts":  {
+                                                      "transaction_value":  509,
+                                                      "gas_price":  1546,
+                                                      "sender_activity":  697,
+                                                      "recipient_activity":  460
+                                                  },
+                               "threshold_borderline_observations":  0,
+                               "mismatch_count":  0,
+                               "validation_passed":  true,
+                               "scope_file":  "advanced-main-20261228-153908-89982f-10s_scope.json",
+                               "execution_report":  "advanced-main-20261228-153908-89982f-10s_execution.json",
+                               "validation_report":  "advanced-main-20261228-153908-89982f-10s_validation.json"
+                           },
+                           {
+                               "window_seconds":  30,
+                               "run_id":  "advanced-main-20261228-153908-89982f-30s",
+                               "input_records":  50000,
+                               "output_records":  103,
+                               "unique_result_ids":  103,
+                               "total_reference_windows":  108,
+                               "pending_windows":  5,
+                               "finalized_transactions":  48129,
+                               "pending_transactions":  1871,
+                               "duration_seconds":  58.708019,
+                               "anomaly_counts":  {
+                                                      "transaction_value":  379,
+                                                      "gas_price":  1631,
+                                                      "sender_activity":  525,
+                                                      "recipient_activity":  305
+                                                  },
+                               "threshold_borderline_observations":  0,
+                               "mismatch_count":  0,
+                               "validation_passed":  true,
+                               "scope_file":  "advanced-main-20261228-153908-89982f-30s_scope.json",
+                               "execution_report":  "advanced-main-20261228-153908-89982f-30s_execution.json",
+                               "validation_report":  "advanced-main-20261228-153908-89982f-30s_validation.json"
+                           },
+                           {
+                               "window_seconds":  60,
+                               "run_id":  "advanced-main-20261228-153908-89982f-60s",
+                               "input_records":  50000,
+                               "output_records":  55,
+                               "unique_result_ids":  55,
+                               "total_reference_windows":  58,
+                               "pending_windows":  3,
+                               "finalized_transactions":  48129,
+                               "pending_transactions":  1871,
+                               "duration_seconds":  55.973546,
+                               "anomaly_counts":  {
+                                                      "transaction_value":  252,
+                                                      "gas_price":  1725,
+                                                      "sender_activity":  402,
+                                                      "recipient_activity":  191
+                                                  },
+                               "threshold_borderline_observations":  0,
+                               "mismatch_count":  0,
+                               "validation_passed":  true,
+                               "scope_file":  "advanced-main-20261228-153908-89982f-60s_scope.json",
+                               "execution_report":  "advanced-main-20261228-153908-89982f-60s_execution.json",
+                               "validation_report":  "advanced-main-20261228-153908-89982f-60s_validation.json"
+                           }
+                       ],
+    "validation_passed":  true
+}

@@ -1,0 +1,21 @@
+﻿{
+    "run_id":  "advanced-smoke-20261228-150801",
+    "input_topic":  "raw-tx-stream",
+    "input_start_offset":  20083,
+    "input_end_offset_exclusive":  30083,
+    "output_topic":  "phase2-advanced-smoke-results",
+    "output_start_offset":  0,
+    "output_end_offset_exclusive":  35,
+    "checks":  {
+                   "first_input_records":  10000,
+                   "first_output_records":  35,
+                   "finalized_transactions":  8371,
+                   "kafka_output_records":  35,
+                   "restart_input_records":  0,
+                   "restart_output_records":  0,
+                   "same_query_id":  true,
+                   "different_spark_run_id":  true,
+                   "rows_dropped_by_watermark":  0,
+                   "validation_passed":  true
+               }
+}

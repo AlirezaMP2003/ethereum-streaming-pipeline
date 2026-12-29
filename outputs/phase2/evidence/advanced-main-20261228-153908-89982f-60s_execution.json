@@ -1,0 +1,103 @@
+{
+    "experiment_run_id": "advanced-main-20261228-153908-89982f-60s",
+    "execution_status": "completed",
+    "query_id": "11b73f7e-7540-42e9-bcae-b4608b494d0b",
+    "spark_run_id": "dc79607d-e127-468b-8ca2-8ba4a9d0b620",
+    "checkpoint": "/opt/spark/checkpoints/advanced-main-20261228-153908-89982f-60s/advanced_window_summary_60s",
+    "input_topic": "raw-tx-stream",
+    "output_topic": "analysis-results",
+    "mode": "available-now",
+    "window_seconds": 60,
+    "watermark_seconds": 120,
+    "top_n": 5,
+    "z_threshold": 3.0,
+    "min_samples": 10,
+    "sample_limit": 5,
+    "input_records": 50000,
+    "output_records": 55,
+    "finalized_transactions": 48129,
+    "progress_events": 11,
+    "rows_dropped_by_watermark": 0,
+    "started_at_utc": "2026-12-28T12:14:07.045941+00:00",
+    "finished_at_utc": "2026-12-28T12:15:03.019440+00:00",
+    "duration_seconds": 55.973546,
+    "batch_reports": [
+        {
+            "batch_id": 0,
+            "finalized_windows": 0,
+            "finalized_transactions": 0,
+            "kafka_write_seconds": 0.0,
+            "duration_seconds": 3.592781
+        },
+        {
+            "batch_id": 1,
+            "finalized_windows": 2,
+            "finalized_transactions": 1487,
+            "kafka_write_seconds": 0.352188,
+            "duration_seconds": 6.393178
+        },
+        {
+            "batch_id": 2,
+            "finalized_windows": 6,
+            "finalized_transactions": 6080,
+            "kafka_write_seconds": 0.145699,
+            "duration_seconds": 4.755538
+        },
+        {
+            "batch_id": 3,
+            "finalized_windows": 7,
+            "finalized_transactions": 5133,
+            "kafka_write_seconds": 0.1346,
+            "duration_seconds": 4.21674
+        },
+        {
+            "batch_id": 4,
+            "finalized_windows": 6,
+            "finalized_transactions": 5114,
+            "kafka_write_seconds": 0.152828,
+            "duration_seconds": 4.421007
+        },
+        {
+            "batch_id": 5,
+            "finalized_windows": 7,
+            "finalized_transactions": 5473,
+            "kafka_write_seconds": 0.113057,
+            "duration_seconds": 4.120541
+        },
+        {
+            "batch_id": 6,
+            "finalized_windows": 5,
+            "finalized_transactions": 4276,
+            "kafka_write_seconds": 0.101081,
+            "duration_seconds": 3.802775
+        },
+        {
+            "batch_id": 7,
+            "finalized_windows": 6,
+            "finalized_transactions": 5056,
+            "kafka_write_seconds": 0.139336,
+            "duration_seconds": 3.952289
+        },
+        {
+            "batch_id": 8,
+            "finalized_windows": 6,
+            "finalized_transactions": 5147,
+            "kafka_write_seconds": 0.111394,
+            "duration_seconds": 3.663089
+        },
+        {
+            "batch_id": 9,
+            "finalized_windows": 5,
+            "finalized_transactions": 4583,
+            "kafka_write_seconds": 0.101082,
+            "duration_seconds": 4.174677
+        },
+        {
+            "batch_id": 10,
+            "finalized_windows": 5,
+            "finalized_transactions": 5780,
+            "kafka_write_seconds": 0.107266,
+            "duration_seconds": 2.743681
+        }
+    ]
+}

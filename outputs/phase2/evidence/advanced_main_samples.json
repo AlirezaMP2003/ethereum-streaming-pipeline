@@ -1,0 +1,566 @@
+[
+    {
+        "topic": "analysis-results",
+        "partition": 0,
+        "offset": 0,
+        "key": "d1e2250a865cdcf94889454713b7e983296b76403f32ad6e785dd84acceb23c6",
+        "payload": {
+            "schema_version": 2,
+            "window_start": "2021-05-01T03:09:20Z",
+            "window_end": "2021-05-01T03:09:30Z",
+            "window_seconds": 10,
+            "tx_count": 239,
+            "total_value": "66414838338368393704",
+            "avg_value": "277886352880202484.1172",
+            "avg_gas_price": "63047234832.1632",
+            "min_gas_price": 30000000000,
+            "max_gas_price": 716000000000,
+            "top_senders": [
+                {
+                    "rank": 1,
+                    "address": "0x808b4da0be6c9512e948521452227efc619bea52",
+                    "tx_count": 8
+                },
+                {
+                    "rank": 2,
+                    "address": "0xa1d8d972560c2f8144af871db508f0b0b10a3fbf",
+                    "tx_count": 4
+                },
+                {
+                    "rank": 3,
+                    "address": "0xb5d85cbf7cb3ee0d56b3bb207d5fc4b82f43f511",
+                    "tx_count": 3
+                },
+                {
+                    "rank": 4,
+                    "address": "0xeb2629a2734e272bcc07bda959863f316f4bd4cf",
+                    "tx_count": 3
+                },
+                {
+                    "rank": 5,
+                    "address": "0x46340b20830761efd32832a74d7169b29feb9758",
+                    "tx_count": 2
+                }
+            ],
+            "top_recipients": [
+                {
+                    "rank": 1,
+                    "address": "0xa090e606e30bd747d4e6245a1517ebe430f0057e",
+                    "tx_count": 74
+                },
+                {
+                    "rank": 2,
+                    "address": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+                    "tx_count": 24
+                },
+                {
+                    "rank": 3,
+                    "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+                    "tx_count": 14
+                },
+                {
+                    "rank": 4,
+                    "address": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56",
+                    "tx_count": 5
+                },
+                {
+                    "rank": 5,
+                    "address": "0x2a549b4af9ec39b03142da6dc32221fc390b5533",
+                    "tx_count": 5
+                }
+            ],
+            "anomalies": {
+                "transaction_value": {
+                    "count": 3,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0xb3f5d698a60fedfb7c50a5ad8d87c2016a598093e6d1f1858e70225dcc304a46",
+                            "observed_value": "20811209609999998976",
+                            "z_score": 11.847488,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 2,
+                            "subject_id": "0x0ae286c7c839c7eae963b0c058433f9b11e7db7f272c6560914ed8542199e2fd",
+                            "observed_value": "14000000000000000000",
+                            "z_score": 7.917499,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 3,
+                            "subject_id": "0x84e930adfb16acffb6d62facaee7dda5505a7416aaf1cff580a199722da7abf8",
+                            "observed_value": "7800000000000000000",
+                            "z_score": 4.340172,
+                            "direction": "high"
+                        }
+                    ]
+                },
+                "gas_price": {
+                    "count": 10,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0xef5422b93f2dee7d7e34be7e462bb46c830df3b7fc90ea4ba5f4f292a8a5798c",
+                            "observed_value": "716000000000",
+                            "z_score": 5.282256,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 2,
+                            "subject_id": "0xb3f5d698a60fedfb7c50a5ad8d87c2016a598093e6d1f1858e70225dcc304a46",
+                            "observed_value": "705900000000",
+                            "z_score": 5.200549,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 3,
+                            "subject_id": "0x44bc991decafee09d3da9aa61de2b3873614bc11570615cd6ebd8a52cedc9cde",
+                            "observed_value": "674000000000",
+                            "z_score": 4.942485,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 4,
+                            "subject_id": "0x9397829164452fc19fe75a197cc9a115d6776f66d7feac745868e9609cba8176",
+                            "observed_value": "674000000000",
+                            "z_score": 4.942485,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 5,
+                            "subject_id": "0xa147222ec42d582fa9a3b03f08a24856bcc7bb21ab924635b7a6346ace25fff4",
+                            "observed_value": "674000000000",
+                            "z_score": 4.942485,
+                            "direction": "high"
+                        }
+                    ]
+                },
+                "sender_activity": {
+                    "count": 4,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0x808b4da0be6c9512e948521452227efc619bea52",
+                            "observed_value": "8",
+                            "z_score": 12.423916,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 2,
+                            "subject_id": "0xa1d8d972560c2f8144af871db508f0b0b10a3fbf",
+                            "observed_value": "4",
+                            "z_score": 5.240959,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 3,
+                            "subject_id": "0xb5d85cbf7cb3ee0d56b3bb207d5fc4b82f43f511",
+                            "observed_value": "3",
+                            "z_score": 3.445219,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 4,
+                            "subject_id": "0xeb2629a2734e272bcc07bda959863f316f4bd4cf",
+                            "observed_value": "3",
+                            "z_score": 3.445219,
+                            "direction": "high"
+                        }
+                    ]
+                },
+                "recipient_activity": {
+                    "count": 1,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0xa090e606e30bd747d4e6245a1517ebe430f0057e",
+                            "observed_value": "74",
+                            "z_score": 9.548039,
+                            "direction": "high"
+                        }
+                    ]
+                }
+            },
+            "analysis_config": {
+                "top_n": 5,
+                "z_threshold": 3.0,
+                "min_samples": 10,
+                "sample_limit": 5,
+                "watermark_seconds": 120
+            },
+            "run_id": "advanced-main-20261228-153908-89982f-10s",
+            "analysis_type": "advanced_window_summary",
+            "result_id": "d1e2250a865cdcf94889454713b7e983296b76403f32ad6e785dd84acceb23c6"
+        }
+    },
+    {
+        "topic": "analysis-results",
+        "partition": 0,
+        "offset": 192,
+        "key": "e0a6f77c672e17601a985501a7499eba28bc2c54ce2050b129c4d33f1887a8bc",
+        "payload": {
+            "schema_version": 2,
+            "window_start": "2021-05-01T03:09:30Z",
+            "window_end": "2021-05-01T03:10:00Z",
+            "window_seconds": 30,
+            "tx_count": 672,
+            "total_value": "405705384624869995387",
+            "avg_value": "603728250929866064.5640",
+            "avg_gas_price": "170524529775.4509",
+            "min_gas_price": 0,
+            "max_gas_price": 778700000000,
+            "top_senders": [
+                {
+                    "rank": 1,
+                    "address": "0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be",
+                    "tx_count": 6
+                },
+                {
+                    "rank": 2,
+                    "address": "0xa1d8d972560c2f8144af871db508f0b0b10a3fbf",
+                    "tx_count": 6
+                },
+                {
+                    "rank": 3,
+                    "address": "0xd551234ae421e3bcba99a0da6d736074f22192ff",
+                    "tx_count": 6
+                },
+                {
+                    "rank": 4,
+                    "address": "0x76d266dfd3754f090488ae12f6bd115cd7e77ebd",
+                    "tx_count": 5
+                },
+                {
+                    "rank": 5,
+                    "address": "0x85b931a32a0725be14285b66f1a22178c672d69b",
+                    "tx_count": 5
+                }
+            ],
+            "top_recipients": [
+                {
+                    "rank": 1,
+                    "address": "0xa090e606e30bd747d4e6245a1517ebe430f0057e",
+                    "tx_count": 305
+                },
+                {
+                    "rank": 2,
+                    "address": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+                    "tx_count": 49
+                },
+                {
+                    "rank": 3,
+                    "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+                    "tx_count": 34
+                },
+                {
+                    "rank": 4,
+                    "address": "0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be",
+                    "tx_count": 8
+                },
+                {
+                    "rank": 5,
+                    "address": "0x00000000000003441d59dde9a90bffb1cd3fabf1",
+                    "tx_count": 7
+                }
+            ],
+            "anomalies": {
+                "transaction_value": {
+                    "count": 2,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0x047d382c923f06e1294c888936a0a9c2915ab7547e22a22df9610569041d784b",
+                            "observed_value": "215010559960000004096",
+                            "z_score": 25.334755,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 2,
+                            "subject_id": "0x8c218dac29fc6285e15ab09f922bcb6fe616541204b0cf3f921517045e43442b",
+                            "observed_value": "37000000000000000000",
+                            "z_score": 4.300659,
+                            "direction": "high"
+                        }
+                    ]
+                },
+                "gas_price": {
+                    "count": 1,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0x864be70af115e3211aaaeeed003dd5329a72d475cf5f76c4d509f5e7510c9de0",
+                            "observed_value": "778700000000",
+                            "z_score": 3.047657,
+                            "direction": "high"
+                        }
+                    ]
+                },
+                "sender_activity": {
+                    "count": 14,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be",
+                            "observed_value": "6",
+                            "z_score": 8.68663,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 2,
+                            "subject_id": "0xa1d8d972560c2f8144af871db508f0b0b10a3fbf",
+                            "observed_value": "6",
+                            "z_score": 8.68663,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 3,
+                            "subject_id": "0xd551234ae421e3bcba99a0da6d736074f22192ff",
+                            "observed_value": "6",
+                            "z_score": 8.68663,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 4,
+                            "subject_id": "0x76d266dfd3754f090488ae12f6bd115cd7e77ebd",
+                            "observed_value": "5",
+                            "z_score": 6.906583,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 5,
+                            "subject_id": "0x85b931a32a0725be14285b66f1a22178c672d69b",
+                            "observed_value": "5",
+                            "z_score": 6.906583,
+                            "direction": "high"
+                        }
+                    ]
+                },
+                "recipient_activity": {
+                    "count": 1,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0xa090e606e30bd747d4e6245a1517ebe430f0057e",
+                            "observed_value": "305",
+                            "z_score": 14.553912,
+                            "direction": "high"
+                        }
+                    ]
+                }
+            },
+            "analysis_config": {
+                "top_n": 5,
+                "z_threshold": 3.0,
+                "min_samples": 10,
+                "sample_limit": 5,
+                "watermark_seconds": 120
+            },
+            "run_id": "advanced-main-20261228-153908-89982f-30s",
+            "analysis_type": "advanced_window_summary",
+            "result_id": "e0a6f77c672e17601a985501a7499eba28bc2c54ce2050b129c4d33f1887a8bc"
+        }
+    },
+    {
+        "topic": "analysis-results",
+        "partition": 0,
+        "offset": 295,
+        "key": "af7acb629128b0b3f7f11828f2c3cbcae860d1579e8e60691310b4159e58e3ae",
+        "payload": {
+            "schema_version": 2,
+            "window_start": "2021-05-01T03:09:00Z",
+            "window_end": "2021-05-01T03:10:00Z",
+            "window_seconds": 60,
+            "tx_count": 911,
+            "total_value": "472120222963238389091",
+            "avg_value": "518243933000261678.4753",
+            "avg_gas_price": "142327961727.7607",
+            "min_gas_price": 0,
+            "max_gas_price": 778700000000,
+            "top_senders": [
+                {
+                    "rank": 1,
+                    "address": "0xa1d8d972560c2f8144af871db508f0b0b10a3fbf",
+                    "tx_count": 10
+                },
+                {
+                    "rank": 2,
+                    "address": "0x808b4da0be6c9512e948521452227efc619bea52",
+                    "tx_count": 8
+                },
+                {
+                    "rank": 3,
+                    "address": "0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be",
+                    "tx_count": 6
+                },
+                {
+                    "rank": 4,
+                    "address": "0xb5d85cbf7cb3ee0d56b3bb207d5fc4b82f43f511",
+                    "tx_count": 6
+                },
+                {
+                    "rank": 5,
+                    "address": "0xd551234ae421e3bcba99a0da6d736074f22192ff",
+                    "tx_count": 6
+                }
+            ],
+            "top_recipients": [
+                {
+                    "rank": 1,
+                    "address": "0xa090e606e30bd747d4e6245a1517ebe430f0057e",
+                    "tx_count": 379
+                },
+                {
+                    "rank": 2,
+                    "address": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+                    "tx_count": 73
+                },
+                {
+                    "rank": 3,
+                    "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+                    "tx_count": 48
+                },
+                {
+                    "rank": 4,
+                    "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                    "tx_count": 11
+                },
+                {
+                    "rank": 5,
+                    "address": "0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be",
+                    "tx_count": 9
+                }
+            ],
+            "anomalies": {
+                "transaction_value": {
+                    "count": 2,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0x047d382c923f06e1294c888936a0a9c2915ab7547e22a22df9610569041d784b",
+                            "observed_value": "215010559960000004096",
+                            "z_score": 29.286411,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 2,
+                            "subject_id": "0x8c218dac29fc6285e15ab09f922bcb6fe616541204b0cf3f921517045e43442b",
+                            "observed_value": "37000000000000000000",
+                            "z_score": 4.981156,
+                            "direction": "high"
+                        }
+                    ]
+                },
+                "gas_price": {
+                    "count": 34,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0x864be70af115e3211aaaeeed003dd5329a72d475cf5f76c4d509f5e7510c9de0",
+                            "observed_value": "778700000000",
+                            "z_score": 3.371863,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 2,
+                            "subject_id": "0x516aa5b165d064e1d0e87806bc9e62eecacf5be0fbfa8f57ff5ac06b11477cb5",
+                            "observed_value": "761800000000",
+                            "z_score": 3.282317,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 3,
+                            "subject_id": "0x6027c07551a780786195fc432b4029319de118e3c6b45efbae7277e98b181af1",
+                            "observed_value": "761800000000",
+                            "z_score": 3.282317,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 4,
+                            "subject_id": "0xf7208423976269d97c91aa12fcad188eb4a01292b24d9b632d8bc7dad3fc01e7",
+                            "observed_value": "761800000000",
+                            "z_score": 3.282317,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 5,
+                            "subject_id": "0x09ec4a95d5d8fbe462233ae44547bb70102b223807065f4a1a1c6d29f8dea342",
+                            "observed_value": "719000000000",
+                            "z_score": 3.055538,
+                            "direction": "high"
+                        }
+                    ]
+                },
+                "sender_activity": {
+                    "count": 15,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0xa1d8d972560c2f8144af871db508f0b0b10a3fbf",
+                            "observed_value": "10",
+                            "z_score": 13.532656,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 2,
+                            "subject_id": "0x808b4da0be6c9512e948521452227efc619bea52",
+                            "observed_value": "8",
+                            "z_score": 10.48315,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 3,
+                            "subject_id": "0x3f5ce5fbfe3e9af3971dd833d26ba9b5c936f0be",
+                            "observed_value": "6",
+                            "z_score": 7.433643,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 4,
+                            "subject_id": "0xb5d85cbf7cb3ee0d56b3bb207d5fc4b82f43f511",
+                            "observed_value": "6",
+                            "z_score": 7.433643,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 5,
+                            "subject_id": "0xd551234ae421e3bcba99a0da6d736074f22192ff",
+                            "observed_value": "6",
+                            "z_score": 7.433643,
+                            "direction": "high"
+                        }
+                    ]
+                },
+                "recipient_activity": {
+                    "count": 2,
+                    "samples": [
+                        {
+                            "rank": 1,
+                            "subject_id": "0xa090e606e30bd747d4e6245a1517ebe430f0057e",
+                            "observed_value": "379",
+                            "z_score": 16.815199,
+                            "direction": "high"
+                        },
+                        {
+                            "rank": 2,
+                            "subject_id": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+                            "observed_value": "73",
+                            "z_score": 3.128785,
+                            "direction": "high"
+                        }
+                    ]
+                }
+            },
+            "analysis_config": {
+                "top_n": 5,
+                "z_threshold": 3.0,
+                "min_samples": 10,
+                "sample_limit": 5,
+                "watermark_seconds": 120
+            },
+            "run_id": "advanced-main-20261228-153908-89982f-60s",
+            "analysis_type": "advanced_window_summary",
+            "result_id": "af7acb629128b0b3f7f11828f2c3cbcae860d1579e8e60691310b4159e58e3ae"
+        }
+    }
+]
