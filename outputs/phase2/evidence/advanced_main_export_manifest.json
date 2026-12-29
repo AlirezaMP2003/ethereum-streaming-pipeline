@@ -1,0 +1,32 @@
+{
+    "experiment_id": "advanced-main-20261228-153908-89982f",
+    "export_file": "advanced_main_results.jsonl",
+    "record_count": 350,
+    "unique_result_ids": 350,
+    "file_size_bytes": 1259216,
+    "file_sha256": "35a55dac18db9a8d468a68641fcbcbc83cfbb85b44f797a8301f9e052c9f6f01",
+    "run_ranges": [
+        {
+            "run_id": "advanced-main-20261228-153908-89982f-10s",
+            "window_seconds": 10,
+            "start_offset": 0,
+            "end_offset_exclusive": 192,
+            "record_count": 192
+        },
+        {
+            "run_id": "advanced-main-20261228-153908-89982f-30s",
+            "window_seconds": 30,
+            "start_offset": 192,
+            "end_offset_exclusive": 295,
+            "record_count": 103
+        },
+        {
+            "run_id": "advanced-main-20261228-153908-89982f-60s",
+            "window_seconds": 60,
+            "start_offset": 295,
+            "end_offset_exclusive": 350,
+            "record_count": 55
+        }
+    ],
+    "validation_passed": true
+}

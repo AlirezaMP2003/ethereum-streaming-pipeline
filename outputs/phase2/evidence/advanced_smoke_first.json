@@ -1,0 +1,68 @@
+{
+    "experiment_run_id": "advanced-smoke-20261228-150801",
+    "execution_status": "completed",
+    "query_id": "625ef46b-e780-466d-b6ed-15a047207e70",
+    "spark_run_id": "c14c518c-32f2-48fa-81c6-7b7047a1a0c5",
+    "checkpoint": "/opt/spark/checkpoints/advanced-smoke-20261228-150801/advanced_window_summary_10s",
+    "input_topic": "raw-tx-stream",
+    "output_topic": "phase2-advanced-smoke-results",
+    "mode": "available-now",
+    "window_seconds": 10,
+    "watermark_seconds": 120,
+    "top_n": 5,
+    "z_threshold": 3.0,
+    "min_samples": 10,
+    "sample_limit": 5,
+    "input_records": 10000,
+    "output_records": 35,
+    "finalized_transactions": 8371,
+    "progress_events": 6,
+    "rows_dropped_by_watermark": 0,
+    "started_at_utc": "2026-12-28T11:38:26.450447+00:00",
+    "finished_at_utc": "2026-12-28T11:38:57.607457+00:00",
+    "duration_seconds": 31.156924,
+    "batch_reports": [
+        {
+            "batch_id": 0,
+            "finalized_windows": 0,
+            "finalized_transactions": 0,
+            "kafka_write_seconds": 0.0,
+            "duration_seconds": 3.436733
+        },
+        {
+            "batch_id": 1,
+            "finalized_windows": 0,
+            "finalized_transactions": 0,
+            "kafka_write_seconds": 0.0,
+            "duration_seconds": 1.212409
+        },
+        {
+            "batch_id": 2,
+            "finalized_windows": 4,
+            "finalized_transactions": 1325,
+            "kafka_write_seconds": 0.413458,
+            "duration_seconds": 5.806038
+        },
+        {
+            "batch_id": 3,
+            "finalized_windows": 11,
+            "finalized_transactions": 2867,
+            "kafka_write_seconds": 0.143294,
+            "duration_seconds": 4.589512
+        },
+        {
+            "batch_id": 4,
+            "finalized_windows": 10,
+            "finalized_transactions": 2012,
+            "kafka_write_seconds": 0.12241,
+            "duration_seconds": 4.801902
+        },
+        {
+            "batch_id": 5,
+            "finalized_windows": 10,
+            "finalized_transactions": 2167,
+            "kafka_write_seconds": 0.154578,
+            "duration_seconds": 3.092839
+        }
+    ]
+}

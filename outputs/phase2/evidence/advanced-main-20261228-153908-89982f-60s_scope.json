@@ -1,0 +1,10 @@
+﻿{
+    "run_id":  "advanced-main-20261228-153908-89982f-60s",
+    "input_topic":  "raw-tx-stream",
+    "input_start_offset":  30083,
+    "input_end_offset_exclusive":  80083,
+    "output_topic":  "analysis-results",
+    "output_start_offset":  295,
+    "output_end_offset_exclusive":  350,
+    "window_seconds":  60
+}

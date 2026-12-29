@@ -466,3 +466,33 @@ Validated experiments include:
 
 Detailed results are available in
 [PHASE2_STREAMING.md](reports/PHASE2_STREAMING.md).
+
+### Advanced Ethereum Analytics
+
+The advanced streaming pipeline produces unified
+JSON results containing:
+
+- Transaction statistics
+- Wei value aggregations
+- Gas-price statistics
+- Top sender and recipient addresses
+- Statistical anomaly detection
+
+Run the main analytics experiment:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_advanced_experiment.ps1
+```
+
+The validated main experiment processed 50,000
+transactions using 10-, 30-, and 60-second windows
+and produced 350 valid analytics results.
+
+Export validated results:
+
+```powershell
+python -m scripts.export_analysis_results
+```
+
+See [PHASE2_ANALYTICS.md](reports/PHASE2_ANALYTICS.md)
+for detailed methodology, results, and limitations.

@@ -1,0 +1,38 @@
+{
+    "run_id": "advanced-main-20261228-153908-89982f-30s",
+    "input_topic": "raw-tx-stream",
+    "output_topic": "analysis-results",
+    "window_seconds": 30,
+    "watermark": "2021-05-01T04:04:28Z",
+    "input_transactions": 50000,
+    "total_reference_windows": 108,
+    "expected_finalized_windows": 103,
+    "actual_output_records": 103,
+    "unique_result_ids": 103,
+    "pending_windows": 5,
+    "finalized_transactions": 48129,
+    "pending_transactions": 1871,
+    "anomaly_counts": {
+        "transaction_value": 379,
+        "gas_price": 1631,
+        "sender_activity": 525,
+        "recipient_activity": 305
+    },
+    "reference_anomaly_count_minimum": {
+        "transaction_value": 379,
+        "gas_price": 1631,
+        "sender_activity": 525,
+        "recipient_activity": 305
+    },
+    "reference_anomaly_count_maximum": {
+        "transaction_value": 379,
+        "gas_price": 1631,
+        "sender_activity": 525,
+        "recipient_activity": 305
+    },
+    "threshold_borderline_observations": 0,
+    "borderline_cases": [],
+    "mismatch_count": 0,
+    "error_samples": [],
+    "validation_passed": true
+}
