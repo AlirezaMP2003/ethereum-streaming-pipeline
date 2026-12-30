@@ -496,3 +496,103 @@ python -m scripts.export_analysis_results
 
 See [PHASE2_ANALYTICS.md](reports/PHASE2_ANALYTICS.md)
 for detailed methodology, results, and limitations.
+
+## Phase 2 — Blockchain Integrity
+
+The project provides a blockchain-based integrity layer
+for validated Ethereum streaming analytics.
+
+### Features
+
+- Solidity HashAnchor smart contract
+- Local Anvil blockchain
+- Containerized Web3.py client
+- Deterministic JSON serialization
+- SHA-256 hash anchoring
+- Transaction receipt and event verification
+- Gas consumption and confirmation metrics
+- Tampering detection
+- Blockchain persistence verification
+
+### Compile and Test the Contract
+
+```powershell
+$blockchainPath = (Resolve-Path .\blockchain).Path
+
+docker run --rm `
+    --entrypoint forge `
+    --mount "type=bind,source=$blockchainPath,target=/workspace" `
+    --workdir /workspace `
+    ghcr.io/foundry-rs/foundry:v1.7.1 `
+    test -vv
+```
+
+### Start Anvil
+
+```powershell
+docker compose up -d --wait anvil
+docker compose build blockchain-client
+```
+
+### Deploy the Smart Contract
+
+```powershell
+docker compose run --rm blockchain-client `
+    -m blockchain.deploy_contract
+```
+
+### Validate and Anchor Analytical Results
+
+The validated analytical JSONL export and its manifest
+must first be generated using the analytics export workflow.
+
+```powershell
+docker compose run --rm blockchain-client `
+    -m blockchain.anchor_results --dry-run
+
+docker compose run --rm blockchain-client `
+    -m blockchain.anchor_results
+```
+
+Deployment and anchoring commands must not be repeated
+on a completed run without inspecting the existing
+deployment and anchoring reports.
+
+### Verify Blockchain Integrity
+
+```powershell
+docker compose run --rm blockchain-client `
+    -m blockchain.verify_integrity `
+    --stage before-restart
+```
+
+### Verify Persistence
+
+```powershell
+docker compose stop anvil
+
+docker compose up -d --wait anvil
+
+docker compose run --rm blockchain-client `
+    -m blockchain.verify_integrity `
+    --stage after-restart
+```
+
+### Experimental Results
+
+| Metric | Result |
+|---|---:|
+| Anchored analytical results | 350 |
+| Successful anchoring transactions | 350 |
+| Anchoring duration (s) | 9.101198 |
+| Anchoring throughput (tx/s) | 38.4565 |
+| Mean confirmation duration (ms) | 23.043 |
+| Tampering detection | Passed |
+| Persistence verification | Passed |
+
+Detailed documentation:
+
+[Phase 2 Blockchain Report](reports/PHASE2_BLOCKCHAIN.md)
+
+These measurements represent a local Anvil development
+environment, not Ethereum mainnet performance.

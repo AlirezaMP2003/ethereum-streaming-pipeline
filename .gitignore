@@ -52,3 +52,9 @@ outputs/phase2/streaming/
 
 # Spark streaming checkpoints
 outputs/phase2/checkpoints/
+
+# Phase 2 - Blockchain runtime artifacts
+outputs/phase2/blockchain/
+blockchain/out/
+blockchain/cache/
+blockchain/broadcast/

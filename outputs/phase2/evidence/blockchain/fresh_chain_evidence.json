@@ -1,0 +1,12 @@
+{
+    "experiment": "fresh_blockchain_comparison",
+    "evidence_source": "manually transcribed terminal output",
+    "foundry_version": "1.7.1",
+    "persistent_chain_id": 31337,
+    "fresh_chain_id": 31337,
+    "fresh_chain_block_number": 0,
+    "fresh_chain_contract_bytecode": "0x",
+    "fresh_container_stopped": true,
+    "persistent_chain_block_after_test": 351,
+    "validation_passed": true
+}

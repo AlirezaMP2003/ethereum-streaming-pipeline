@@ -120,6 +120,74 @@ services:
 
     restart: "no"
 
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:v1.7.1
+    container_name: ethereum-anvil
+    hostname: anvil
+
+    profiles:
+      - blockchain
+
+    entrypoint:
+      - anvil
+
+    command:
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8545"
+      - --chain-id
+      - "31337"
+      - --state
+      - /data/anvil-state.json
+      - --state-interval
+      - "60"
+
+    ports:
+      - "127.0.0.1:31337:8545"
+
+    volumes:
+      - ./outputs/phase2/blockchain/anvil-state:/data
+
+    healthcheck:
+      test:
+        - CMD
+        - cast
+        - chain-id
+        - --rpc-url
+        - http://127.0.0.1:8545
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+    stop_grace_period: 30s
+
+    restart: unless-stopped
+
+  blockchain-client:
+    build:
+      context: .
+      dockerfile: docker/blockchain.Dockerfile
+
+    profiles:
+      - blockchain
+
+    depends_on:
+      anvil:
+        condition: service_healthy
+
+    environment:
+      ETHEREUM_RPC_URL: http://anvil:8545
+      ETHEREUM_CHAIN_ID: "31337"
+
+    volumes:
+      - ./blockchain:/app/blockchain:ro
+      - ./outputs/phase2/streaming:/app/input:ro
+      - ./outputs/phase2/blockchain/client:/app/outputs
+
+    working_dir: /app
+
 volumes:
   kafka-data:
     name: ethereum-kafka-data-v2
