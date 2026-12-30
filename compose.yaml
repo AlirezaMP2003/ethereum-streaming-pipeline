@@ -165,6 +165,29 @@ services:
 
     restart: unless-stopped
 
+  blockchain-client:
+    build:
+      context: .
+      dockerfile: docker/blockchain.Dockerfile
+
+    profiles:
+      - blockchain
+
+    depends_on:
+      anvil:
+        condition: service_healthy
+
+    environment:
+      ETHEREUM_RPC_URL: http://anvil:8545
+      ETHEREUM_CHAIN_ID: "31337"
+
+    volumes:
+      - ./blockchain:/app/blockchain:ro
+      - ./outputs/phase2/streaming:/app/input:ro
+      - ./outputs/phase2/blockchain/client:/app/outputs
+
+    working_dir: /app
+
 volumes:
   kafka-data:
     name: ethereum-kafka-data-v2
