@@ -1,0 +1,15 @@
+{
+    "checks": {
+        "deployment_passed": true,
+        "anchoring_passed": true,
+        "before_restart_passed": true,
+        "after_restart_passed": true,
+        "persistence_passed": true,
+        "tampering_detected": true,
+        "record_counts_match": true,
+        "minimum_output_requirement_met": true,
+        "source_hash_matches": true,
+        "fingerprints_match": true
+    },
+    "validation_passed": true
+}
