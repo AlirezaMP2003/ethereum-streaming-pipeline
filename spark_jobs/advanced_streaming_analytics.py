@@ -23,6 +23,7 @@ from advanced_window_analytics import (
 from performance_control import (
     build_trigger_metrics,
     wait_for_benchmark,
+    write_json_atomic,
 )
 
 
@@ -226,6 +227,48 @@ def create_batch_writer(args, batch_reports):
                 time.perf_counter() - kafka_started
             )
 
+            # Controlled crash point for fault-tolerance testing.
+            # Disabled during normal execution.
+
+            if (
+                args.fault_after_kafka_write_marker is not None
+                and batch_id > 0
+                and not Path(
+                    args.fault_after_kafka_write_marker
+                ).exists()
+            ):
+
+                write_json_atomic(
+                    args.fault_after_kafka_write_marker,
+                    {
+                        "run_id": args.run_id,
+                        "batch_id": batch_id,
+                        "finalized_windows": (
+                            statistics.output_records
+                        ),
+                        "finalized_transactions": (
+                            statistics.finalized_transactions
+                        ),
+                        "kafka_write_completed": True,
+                        "timestamp_utc": datetime.now(
+                            timezone.utc
+                        ).isoformat(),
+                    },
+                )
+
+                print(
+                    f"FAULT INJECTION READY: batch {batch_id}",
+                    flush=True,
+                )
+
+                # Allow the external test controller to kill
+                # the container before foreachBatch returns.
+                time.sleep(120)
+
+                raise RuntimeError(
+                    "Fault injection timeout: container was not killed."
+                )
+
             report = {
                 "batch_id": batch_id,
 
@@ -385,6 +428,16 @@ def main():
         default=None,
     )
 
+    parser.add_argument(
+        "--fault-after-kafka-write-marker",
+        default=None,
+    )
+
+    parser.add_argument(
+        "--query-identity-file",
+        default=None,
+    )
+
     args = parser.parse_args()
 
     if not re.fullmatch(
@@ -452,6 +505,34 @@ def main():
 
             parser.error(
                 "Benchmark ready file already exists."
+            )
+
+    if args.fault_after_kafka_write_marker is not None:
+
+        if args.mode != "available-now":
+
+            parser.error(
+                "Fault injection requires available-now mode."
+            )
+
+        if args.query_identity_file is None:
+
+            parser.error(
+                "Fault injection requires a query identity file."
+            )
+
+        if Path(args.fault_after_kafka_write_marker).exists():
+
+            parser.error(
+                "Fault marker already exists."
+            )
+
+    if args.query_identity_file is not None:
+
+        if Path(args.query_identity_file).exists():
+
+            parser.error(
+                "Query identity file already exists."
             )
 
     spark = (
@@ -540,6 +621,21 @@ def main():
             )
 
         query = writer.start()
+
+        if args.query_identity_file is not None:
+
+            write_json_atomic(
+                args.query_identity_file,
+                {
+                    "run_id": args.run_id,
+                    "query_id": str(query.id),
+                    "spark_run_id": str(query.runId),
+                    "checkpoint": str(checkpoint),
+                    "started_at_utc": datetime.now(
+                        timezone.utc
+                    ).isoformat(),
+                },
+            )
 
         print(f"Query ID: {query.id}")
         print(f"Spark run ID: {query.runId}")
