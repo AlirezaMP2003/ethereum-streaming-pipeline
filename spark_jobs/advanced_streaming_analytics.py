@@ -20,6 +20,11 @@ from advanced_window_analytics import (
     build_advanced_kafka_output,
 )
 
+from performance_control import (
+    build_trigger_metrics,
+    wait_for_benchmark,
+)
+
 
 CHECKPOINT_ROOT = Path("/opt/spark/checkpoints")
 
@@ -363,6 +368,23 @@ def main():
         required=True,
     )
 
+    parser.add_argument(
+    "--benchmark-ready",
+    default=None,
+    )
+
+    parser.add_argument(
+        "--expected-input-records",
+        type=int,
+        default=None,
+    )
+
+    parser.add_argument(
+        "--expected-output-records",
+        type=int,
+        default=None,
+    )
+
     args = parser.parse_args()
 
     if not re.fullmatch(
@@ -405,6 +427,32 @@ def main():
     except ValueError as error:
 
         parser.error(str(error))
+
+
+    if args.benchmark_ready is not None:
+
+        if args.mode != "processing-time":
+
+            parser.error(
+                "Benchmark requires processing-time mode."
+            )
+
+        if (
+            args.expected_input_records is None
+            or args.expected_input_records <= 0
+            or args.expected_output_records is None
+            or args.expected_output_records <= 0
+        ):
+
+            parser.error(
+                "Valid benchmark record counts are required."
+            )
+
+        if Path(args.benchmark_ready).exists():
+
+            parser.error(
+                "Benchmark ready file already exists."
+            )
 
     spark = (
         SparkSession.builder
@@ -510,6 +558,14 @@ def main():
                         "Streaming query timed out."
                     )
 
+            elif args.benchmark_ready is not None:
+
+                wait_for_benchmark(
+                    query,
+                    args,
+                    batch_reports,
+                )
+
             else:
 
                 query.awaitTermination()
@@ -595,6 +651,8 @@ def main():
             ),
 
             "batch_reports": batch_reports,
+
+            "trigger_metrics": build_trigger_metrics(progress),
         }
 
         output = Path(args.report)

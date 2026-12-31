@@ -114,6 +114,7 @@ services:
       - ./outputs/phase2/spark-ivy:/tmp/spark-ivy
       - ./outputs/phase2/streaming:/opt/spark/output
       - ./outputs/phase2/checkpoints:/opt/spark/checkpoints
+      - ./outputs/phase2/performance:/opt/spark/performance
 
     mem_limit: 4g
     cpus: 4.0
