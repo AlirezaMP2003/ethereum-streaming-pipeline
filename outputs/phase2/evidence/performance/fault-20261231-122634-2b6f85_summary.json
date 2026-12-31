@@ -1,0 +1,41 @@
+{
+    "run_id": "fault-20261231-122634-2b6f85",
+    "baseline_run_id": "perf-500-10s-20261231-152344-0d5b87",
+    "input_topic": "perf-500-10s-20261231-152344-0d5b87-input",
+    "raw_output_topic": "fault-20261231-122634-2b6f85-results",
+    "deduplicated_topic": "fault-20261231-122634-2b6f85-deduplicated",
+    "source_records": 10000,
+    "crash_signal": "SIGKILL",
+    "crash_exit_code": 137,
+    "failed_batch_id": 2,
+    "failed_batch_output_records": 4,
+    "committed_records_before_crash": 4000,
+    "recovery_input_records": 6000,
+    "total_committed_input_records": 10000,
+    "output_records_before_crash": 4,
+    "raw_output_records": 39,
+    "unique_output_records": 35,
+    "duplicate_output_records": 4,
+    "finalized_transactions": 8371,
+    "pending_transactions": 1629,
+    "missing_input_records": 0,
+    "missing_finalized_windows": 0,
+    "same_query_id": true,
+    "different_spark_run_id": true,
+    "replayed_failed_batch": true,
+    "recovery_wall_seconds": 41.480066,
+    "checkpoint_before": {
+        "last_committed_batch": 1,
+        "committed_input_offset": 4000,
+        "last_offset_batch": 2,
+        "latest_planned_input_offset": 6000
+    },
+    "checkpoint_after": {
+        "last_committed_batch": 5,
+        "committed_input_offset": 10000,
+        "last_offset_batch": 5,
+        "latest_planned_input_offset": 10000
+    },
+    "mismatch_count": 0,
+    "validation_passed": true
+}

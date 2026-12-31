@@ -1,0 +1,38 @@
+{
+    "run_id": "perf-500-10s-20261231-152344-0d5b87",
+    "input_topic": "perf-500-10s-20261231-152344-0d5b87-input",
+    "output_topic": "perf-500-10s-20261231-152344-0d5b87-results",
+    "window_seconds": 10,
+    "watermark": "2021-05-01T03:17:53Z",
+    "input_transactions": 10000,
+    "total_reference_windows": 42,
+    "expected_finalized_windows": 35,
+    "actual_output_records": 35,
+    "unique_result_ids": 35,
+    "pending_windows": 7,
+    "finalized_transactions": 8371,
+    "pending_transactions": 1629,
+    "anomaly_counts": {
+        "transaction_value": 81,
+        "gas_price": 250,
+        "sender_activity": 115,
+        "recipient_activity": 86
+    },
+    "reference_anomaly_count_minimum": {
+        "transaction_value": 81,
+        "gas_price": 250,
+        "sender_activity": 115,
+        "recipient_activity": 86
+    },
+    "reference_anomaly_count_maximum": {
+        "transaction_value": 81,
+        "gas_price": 250,
+        "sender_activity": 115,
+        "recipient_activity": 86
+    },
+    "threshold_borderline_observations": 0,
+    "borderline_cases": [],
+    "mismatch_count": 0,
+    "error_samples": [],
+    "validation_passed": true
+}

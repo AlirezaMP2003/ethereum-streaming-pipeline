@@ -1,0 +1,16 @@
+﻿{
+    "run_id":  "perf-1000-10s-20261231-152515-a41bf5",
+    "target_rate":  1000,
+    "actual_producer_rate":  808.2618,
+    "window_seconds":  10,
+    "input_records":  10000,
+    "output_records":  35,
+    "unique_result_ids":  35,
+    "finalized_transactions":  8371,
+    "pending_transactions":  1629,
+    "spark_duration_seconds":  46.335836,
+    "delivery_failures":  0,
+    "rows_dropped_by_watermark":  0,
+    "mismatch_count":  0,
+    "validation_passed":  true
+}

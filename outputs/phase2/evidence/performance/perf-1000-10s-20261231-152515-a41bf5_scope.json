@@ -1,0 +1,10 @@
+﻿{
+    "run_id":  "perf-1000-10s-20261231-152515-a41bf5",
+    "input_topic":  "perf-1000-10s-20261231-152515-a41bf5-input",
+    "input_start_offset":  0,
+    "input_end_offset_exclusive":  10000,
+    "output_topic":  "perf-1000-10s-20261231-152515-a41bf5-results",
+    "output_start_offset":  0,
+    "output_end_offset_exclusive":  35,
+    "window_seconds":  10
+}

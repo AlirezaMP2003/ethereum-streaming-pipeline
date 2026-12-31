@@ -596,3 +596,66 @@ Detailed documentation:
 
 These measurements represent a local Anvil development
 environment, not Ethereum mainnet performance.
+
+## Phase 2 — Performance Evaluation and Fault Tolerance
+
+The pipeline was evaluated using five concurrent streaming benchmarks
+with configurable replay rates and event-time window sizes.
+
+### Performance Results
+
+| Target Rate (msg/s) | Actual Producer Rate | Spark Throughput | Mean Latency (s) |
+|---:|---:|---:|---:|
+| 100 | 97.56 | 161.68 | 30.46 |
+| 500 | 452.47 | 407.86 | 18.45 |
+| 1000 | 808.26 | 383.10 | 23.25 |
+
+All normal benchmark runs completed without missing inputs,
+duplicate results, missing finalized windows, or watermark drops.
+
+![Streaming performance](outputs/phase2/evidence/performance/rate_throughput.svg)
+
+### Fault Recovery
+
+A controlled SIGKILL experiment interrupted Spark after publishing
+a micro-batch to Kafka but before committing its checkpoint.
+
+- Source transactions: 10,000
+- Previously committed transactions: 4,000
+- Transactions processed during recovery: 6,000
+- Raw analytical results: 39
+- Duplicate results: 4
+- Unique validated results: 35
+- Missing input records: 0
+- Missing finalized windows: 0
+- Independent validation mismatches: 0
+
+![Fault recovery](outputs/phase2/evidence/performance/fault_recovery.svg)
+
+### Run Performance Benchmarks
+
+```powershell
+.\scripts\run_performance_experiment.ps1 -Rate 100 -WindowSeconds 10
+.\scripts\run_performance_experiment.ps1 -Rate 500 -WindowSeconds 10
+.\scripts\run_performance_experiment.ps1 -Rate 1000 -WindowSeconds 10
+
+.\scripts\run_performance_experiment.ps1 -Rate 500 -WindowSeconds 30
+.\scripts\run_performance_experiment.ps1 -Rate 500 -WindowSeconds 60
+
+python -m scripts.measure_performance
+```
+
+### Run Fault Recovery Experiment
+
+```powershell
+python -m scripts.run_fault_tolerance_experiment --baseline-run-id <baseline-run-id>
+```
+
+Replace `<baseline-run-id>` with the run ID of a validated
+500 messages/s, 10-second benchmark.
+
+### Documentation
+
+- [Performance evaluation report](reports/PHASE2_PERFORMANCE.md)
+- [Benchmark metrics](outputs/phase2/evidence/performance/performance_metrics.csv)
+- [Performance and recovery evidence](outputs/phase2/evidence/performance/)
