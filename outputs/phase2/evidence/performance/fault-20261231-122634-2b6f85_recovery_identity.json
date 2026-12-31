@@ -1,0 +1,7 @@
+{
+    "run_id": "fault-20261231-122634-2b6f85",
+    "query_id": "4e7b30a1-bbce-4ea9-b96a-e85de7ad7cd2",
+    "spark_run_id": "c1762238-4d28-439a-9b77-3f3175f773bf",
+    "checkpoint": "/opt/spark/checkpoints/fault-20261231-122634-2b6f85/advanced_window_summary_10s",
+    "started_at_utc": "2026-12-31T12:27:31.982812+00:00"
+}

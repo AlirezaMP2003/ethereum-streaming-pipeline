@@ -1,0 +1,8 @@
+{
+    "run_id": "fault-20261231-122634-2b6f85",
+    "batch_id": 2,
+    "finalized_windows": 4,
+    "finalized_transactions": 1325,
+    "kafka_write_completed": true,
+    "timestamp_utc": "2026-12-31T12:27:14.885146+00:00"
+}

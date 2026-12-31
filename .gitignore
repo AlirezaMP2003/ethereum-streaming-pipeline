@@ -58,3 +58,6 @@ outputs/phase2/blockchain/
 blockchain/out/
 blockchain/cache/
 blockchain/broadcast/
+
+# Phase 2 performance experiment artifacts
+outputs/phase2/performance/

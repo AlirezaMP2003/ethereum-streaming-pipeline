@@ -1,0 +1,26 @@
+{
+    "run_id": "fault-20261231-122634-2b6f85",
+    "crash_exit_code": 137,
+    "fault_marker": {
+        "run_id": "fault-20261231-122634-2b6f85",
+        "batch_id": 2,
+        "finalized_windows": 4,
+        "finalized_transactions": 1325,
+        "kafka_write_completed": true,
+        "timestamp_utc": "2026-12-31T12:27:14.885146+00:00"
+    },
+    "query_identity": {
+        "run_id": "fault-20261231-122634-2b6f85",
+        "query_id": "4e7b30a1-bbce-4ea9-b96a-e85de7ad7cd2",
+        "spark_run_id": "7e05a97b-3c6a-4f5d-b32f-3db286228789",
+        "checkpoint": "/opt/spark/checkpoints/fault-20261231-122634-2b6f85/advanced_window_summary_10s",
+        "started_at_utc": "2026-12-31T12:26:59.862130+00:00"
+    },
+    "checkpoint": {
+        "last_committed_batch": 1,
+        "committed_input_offset": 4000,
+        "last_offset_batch": 2,
+        "latest_planned_input_offset": 6000
+    },
+    "output_before_crash": 4
+}
